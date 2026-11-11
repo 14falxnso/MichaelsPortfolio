@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorsport — Michael van Baalen</title>
+<meta name="description" content="Motorsport — what I follow and why I love it. Portfolio of Michael van Baalen.">
+<link rel="icon" type="image/jpeg" href="img/ballen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0c;--ink:#fff;--mut:#a4a4b0;--acc:#e10600;--panel:#15151a;--line:#2a2a33}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,12,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--acc)}
+  nav .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em}
+  nav .back{font:600 .8rem 'JetBrains Mono',monospace;opacity:.8;transition:opacity .2s,color .2s}
+  nav .back:hover{opacity:1;color:var(--acc)}
+  .hero{padding:150px 0 56px;background:linear-gradient(180deg,transparent 55%,rgba(225,6,0,.13))}
+  h1{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:-.05em;font-size:clamp(3rem,11vw,8rem)}
+  .hero p{max-width:600px;font-size:1.12rem;margin-top:24px;color:#d8d8e0}
+  .chk{height:22px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/22px 22px}
+  section{padding:70px 0}
+  h2{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  h2::before{content:"";width:10px;height:1em;background:var(--acc);transform:skewX(-20deg)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .cards>div{background:var(--panel);border-top:4px solid var(--acc);padding:22px}
+  .cards strong{display:block;font-size:1.2rem;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+  .cards p{color:var(--mut);font-size:.95rem}
+  .cards span{display:block;font:.72rem 'JetBrains Mono',monospace;color:var(--acc);margin-bottom:6px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .gallery figure{position:relative;aspect-ratio:3/2;background:var(--panel);border:1px dashed var(--line);overflow:hidden;cursor:pointer}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font:.74rem 'JetBrains Mono',monospace;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .note{margin-top:18px;font:.74rem 'JetBrains Mono',monospace;color:var(--mut)}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;display:block}
+  .lightbox button{position:absolute;top:18px;right:24px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+  .btn{display:inline-flex;margin-top:30px;padding:16px 28px;background:var(--acc);color:#fff;font-weight:800;font-style:italic;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .25s}
+  .btn:hover{transform:translateX(-6px)}
+  footer{text-align:center;color:var(--mut);font-size:.78rem;padding:24px 0 40px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="index.html">Michael van Baalen</a>
+  <a class="back" href="index.html#about">&larr; Back to About me</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Motorsport</h1>
+  <p>Racing is where my taste in games comes from: tyre strategy, lap times, and the small margins that decide a race.</p>
+</div></header>
+<div class="chk"></div>
+
+<section><div class="wrap">
+  <h2>What I follow</h2>
+  <div class="cards">
+    <div><span>Currently watching</span><strong>Formula 1</strong><p>Write here which drivers and teams you follow, and your favourite race this season.</p></div>
+    <div><span>Also following</span><strong>Other series</strong><p>Formula 2, Formula E, WEC, MotoGP, Dutch events... add what applies to you.</p></div>
+    <div><span>Fun fact</span><strong>Dutch highways</strong><p>I know way too much about them, and Drive &amp; Deliver comes straight from that interest.</p></div>
+  </div>
+</div></section>
+
+<div class="chk"></div>
+
+<section><div class="wrap">
+  <h2>In my projects</h2>
+  <div class="cards">
+    <div><span>Racing game</span><strong>Formula 2D Racer</strong><p>A top-down racing prototype with AI opponents on two circuits. Beat the AI and set the fastest lap.</p><a href="f2racegame.html" style="color:var(--acc);font-weight:800">View project</a></div>
+    <div><span>Driving game</span><strong>Drive &amp; Deliver</strong><p>Vehicle handling with tuned wheel colliders and mass, built around delivering packages across the map.</p><a href="driveanddeliver.html" style="color:var(--acc);font-weight:800">View project</a></div>
+  </div>
+  <a class="btn" href="index.html#about">Back to About me</a>
+</div></section>
+
+<footer>Michael van Baalen &copy; 2026 All rights reserved. Thank you for visiting.</footer>
+</body>
+</html>
