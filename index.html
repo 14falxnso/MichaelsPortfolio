@@ -10,95 +10,14 @@
 <meta property="og:site_name" content="Michael van Baalen">
 <meta property="og:type" content="profile">
 <link rel="icon" type="image/jpeg" href="img/ballen.jpg">
+<script>
+  // theme: ?theme=neutral or ?theme=race in the link sets and remembers it
+  (function(){var t='race';try{var q=new URLSearchParams(location.search).get('theme');if(q==='neutral'||q==='race')localStorage.setItem('theme',q);t=(q==='neutral'||q==='race')?q:(localStorage.getItem('theme')||'race')}catch(e){}document.documentElement.setAttribute('data-theme',t==='neutral'?'neutral':'race')})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0a0a0c;--ink:#fff;--mut:#a4a4b0;--acc:#e10600;--panel:#15151a;--line:#2a2a33}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:70px}
-  body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,12,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--acc)}
-  nav .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
-  nav .logo{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em}
-  nav ul{display:flex;gap:24px;list-style:none;font-size:.8rem}
-  nav ul a{opacity:.8;transition:opacity .2s,color .2s}
-  nav ul a:hover{opacity:1;color:var(--acc)}
-
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 48px;background:linear-gradient(180deg,transparent 60%,rgba(225,6,0,.13))}
-  .lights{display:flex;gap:12px;margin-bottom:34px}
-  .lt{position:relative;width:clamp(38px,9vw,64px);aspect-ratio:1;border-radius:50%;background:#2a0a0a;border:4px solid #000;overflow:hidden}
-  .lt::after{content:"";position:absolute;inset:0;background:#ff1801;box-shadow:0 0 22px #ff1801 inset;opacity:0;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:steps(1)}
-  .lt:nth-child(1)::after{animation-name:l0}.lt:nth-child(2)::after{animation-name:l1}.lt:nth-child(3)::after{animation-name:l2}.lt:nth-child(4)::after{animation-name:l3}.lt:nth-child(5)::after{animation-name:l4}
-  @keyframes l0{0%,8.2%{opacity:0}8.3%,58%{opacity:1}59%,100%{opacity:0}}
-  @keyframes l1{0%,16.6%{opacity:0}16.7%,58%{opacity:1}59%,100%{opacity:0}}
-  @keyframes l2{0%,24.9%{opacity:0}25%,58%{opacity:1}59%,100%{opacity:0}}
-  @keyframes l3{0%,33.2%{opacity:0}33.3%,58%{opacity:1}59%,100%{opacity:0}}
-  @keyframes l4{0%,41.6%{opacity:0}41.7%,58%{opacity:1}59%,100%{opacity:0}}
-  h1{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:-.05em;font-size:clamp(3rem,12vw,10rem)}
-  h1 span{display:block;color:var(--acc);font-size:.42em;letter-spacing:-.02em;margin-top:.2em}
-  .hero p{max-width:560px;font-size:1.12rem;margin-top:26px;color:#d8d8e0}
-  .hero .go{display:inline-flex;margin-top:30px;padding:16px 28px;background:var(--acc);color:#fff;font-weight:800;font-style:italic;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .25s}
-  .hero .go:hover{transform:translateX(6px)}
-
-  .chk{height:22px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/22px 22px}
-  section{padding:90px 0}
-  h2{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(2rem,5vw,4rem);margin-bottom:36px;display:flex;align-items:center;gap:16px}
-  h2::before{content:"";width:10px;height:1em;background:var(--acc);transform:skewX(-20deg)}
-
-  .grid{display:grid;gap:8px;counter-reset:pos}
-  .row{counter-increment:pos;position:relative;display:flex;align-items:center;gap:18px;background:var(--panel);border-left:8px solid var(--c);border-radius:0 10px 10px 0;padding:14px 100px 14px 0;transition:transform .3s,background .3s}
-  .row:hover{transform:translateX(8px);background:#1e1e26}
-  .row::before{content:"P" counter(pos);font:italic 900 1.9rem/1 'Archivo',sans-serif;width:78px;text-align:center;flex:none}
-  .row img{width:128px;height:80px;object-fit:cover;border-radius:6px;flex:none;filter:saturate(.85);transition:filter .3s}
-  .row:hover img{filter:none}
-  .row h3{font-size:clamp(1.2rem,3vw,1.9rem);font-style:italic;text-transform:uppercase;letter-spacing:-.03em;line-height:1.1}
-  .row .meta{font:.74rem/1.5 'JetBrains Mono',monospace;color:var(--mut);margin:4px 0 6px}
-  .row p{color:var(--mut);font-size:.93rem}
-  .tyre{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:8px solid var(--tc);background:#111;display:flex;align-items:center;justify-content:center;font:900 .8rem/1 'Archivo',sans-serif}
-  .legend{margin-top:20px;font:.74rem 'JetBrains Mono',monospace;color:var(--mut)}
-
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .facts>div{background:var(--panel);border-top:4px solid var(--acc);padding:22px}
-  .facts strong{display:block;font-size:1.2rem;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
-  .facts p{color:var(--mut);font-size:.92rem}
-  .facts span{font:.72rem 'JetBrains Mono',monospace;color:var(--acc)}
-  .interests{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .interests span{font-weight:800;font-style:italic;text-transform:uppercase;padding:10px 24px;border:2px solid var(--ink);transform:skewX(-12deg);transition:background .2s,border-color .2s}
-  .interests span:hover{background:var(--acc);border-color:var(--acc)}
-
-  .interests a.int{position:relative;display:inline-block}
-  .interests a.int b{display:block;font-weight:800;font-style:italic;text-transform:uppercase;padding:10px 24px;border:2px solid var(--ink);transform:skewX(-12deg);transition:background .2s,border-color .2s}
-  .interests a.int:hover b,.interests a.int:focus-visible b{background:var(--acc);border-color:var(--acc)}
-  .interests .tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);background:var(--acc);color:#fff;font:600 .78rem/1 'JetBrains Mono',monospace;font-style:normal;text-transform:none;white-space:nowrap;padding:9px 14px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-  .interests .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--acc)}
-  .interests a.int:hover .tip,.interests a.int:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
-
-  .contact{text-align:center;padding:100px 0 60px}
-  .contact h2{justify-content:center}
-  .contact a.m{display:inline-block;font-size:clamp(1.3rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;border-bottom:3px solid var(--acc);padding-bottom:4px;transition:color .2s}
-  .contact a.m:hover{color:var(--acc)}
-  .soc{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px;font:.85rem 'JetBrains Mono',monospace}
-  .soc a{opacity:.75;transition:opacity .2s,color .2s}.soc a:hover{opacity:1;color:var(--acc)}
-  footer{text-align:center;color:var(--mut);font-size:.78rem;padding:10px 0 40px}
-
-  @media(max-width:700px){
-    nav ul{display:none}
-    .row{padding-right:68px;gap:12px}
-    .row::before{width:50px;font-size:1.3rem}
-    .row img{display:none}
-    .tyre{width:38px;height:38px;right:14px;border-width:6px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    .lt{background:#ff1801}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Cinzel:wght@600;900&family=Orbitron:wght@600;900&family=Playfair+Display:ital,wght@0,700;1,900&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4NJD8J3MD"></script>
 <script>
@@ -108,130 +27,197 @@
   gtag('config', 'G-C4NJD8J3MD');
 </script>
 </head>
-<body id="body">
+<body data-view="home" id="body">
 
 <nav>
   <div class="in">
-    <a class="logo" href="#body">Michael van Baalen</a>
+    <a class="logo" href="#top">Michael van Baalen</a>
     <ul class="mono">
       <li><a href="#projects">Projects</a></li>
       <li><a href="#about">About me</a></li>
       <li><a href="#contact">Contact / socials</a></li>
     </ul>
+    <div class="toggle mono" role="group" aria-label="Choose theme">
+      <button type="button" data-t="neutral" aria-pressed="false">Neutral</button>
+      <button type="button" data-t="race" aria-pressed="true">Race</button>
+    </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="lights" aria-hidden="true"><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i></div>
-    <h1>Lights out<span>and away we go.</span></h1>
-    <p>Game developer — Unity &amp; C#. Solo prototypes, team releases and a soft spot for local multiplayer.</p>
-    <a class="go" href="#projects">See my projects</a>
-  </div>
-</header>
-
-<div class="chk"></div>
-
-<section id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <div class="grid">
-
-      <a class="row" href="minimages.html" style="--c:#8B5CF6">
-        <img src="img/minimages/minimages.png" alt="Mini Mages" onerror="this.style.display='none'">
-        <div>
-          <h3>Mini Mages</h3>
-          <div class="meta">Local multiplayer · Unity / C# · 3 weeks · 2 devs, 3 artists</div>
-          <p>Magical gnome PvP arena fighter. Smash your enemy off the platform.</p>
-        </div>
-        <span class="tyre" style="--tc:#f2f2f2">H</span>
-      </a>
-
-      <a class="row" href="ásteroids.html" style="--c:#FF3B30">
-        <img src="img/Asteroids/AsteroidsGame.png" alt="Operation Phoenix" onerror="this.style.display='none'">
-        <div>
-          <h3>Operation Phoenix</h3>
-          <div class="meta">Shooter · Unity / C# · 3 weeks · 2 devs, 4 artists</div>
-          <p>Destroy robot enemies for score and defeat the final boss.</p>
-        </div>
-        <span class="tyre" style="--tc:#f2f2f2">H</span>
-      </a>
-
-      <a class="row" href="gooitmaar.html" style="--c:#22C55E">
-        <img src="img/gooitmaar/gooitmaargame.png" alt="Gooi ’t maar" onerror="this.style.display='none'">
-        <div>
-          <h3>Gooi ’t maar</h3>
-          <div class="meta">Card game · Unity · 4 weeks · Solo</div>
-          <p>Play cards to heal, defend or attack. Survive the bot as long as you can.</p>
-        </div>
-        <span class="tyre" style="--tc:#ffd800">M</span>
-      </a>
-
-      <a class="row" href="driveanddeliver.html" style="--c:#FFC400">
-        <img src="img/DriveDeliver/DriveAndDeliverStart.png" alt="Drive &amp; Deliver" onerror="this.style.display='none'">
-        <div>
-          <h3>Drive &amp; Deliver</h3>
-          <div class="meta">Driving · Unity / C# · 7 weeks · Solo</div>
-          <p>Deliver packages around the map with tuned wheel colliders and mass.</p>
-        </div>
-        <span class="tyre" style="--tc:#ffd800">M</span>
-      </a>
-
-      <a class="row" href="f2racegame.html" style="--c:#2F7BFF">
-        <img src="img/F2Game/F2GStart.png" alt="Formula 2D Racer" onerror="this.style.display='none'">
-        <div>
-          <h3>Formula 2D Racer</h3>
-          <div class="meta">Racing · Unity / C# · 3.5 weeks · Solo</div>
-          <p>Top-down racing passion project. Beat the AI and set the fastest lap.</p>
-        </div>
-        <span class="tyre" style="--tc:#2f9bff">W</span>
-      </a>
-
+<main id="home">
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="lights" data-only="race" aria-hidden="true"><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i></div>
+      <h1>Michael<span>van Baalen</span></h1>
+      <p>Game developer — Unity &amp; C#. Solo prototypes, team releases and a soft spot for local multiplayer.</p>
+      <a class="btn primary" href="#projects">See my projects</a>
     </div>
-    <p class="legend">Tyre = project status. H: released · M: prototype · W: not released.</p>
-  </div>
-</section>
+  </header>
 
-<div class="chk"></div>
+  <div class="chk" data-only="race"></div>
 
-<section id="about">
-  <div class="wrap">
-    <h2>About me</h2>
-    <div class="facts">
-      <div><strong>Developer</strong><p>Game developer since 2024. I make games on my own and with game artists.</p></div>
-      <div><strong>Student</strong><p>Studying Game Development at Grafisch Lyceum Utrecht.</p></div>
-      <div><strong>Extras</strong><p>I also work at Albert Heijn as a stocker.</p></div>
-      <div><strong>Coding experience</strong><span>2 years</span></div>
-      <div><strong>Tools</strong><span>C#, Unity, basic JS</span></div>
-      <div><strong>Languages</strong><span>Dutch, English</span></div>
-      <div><strong>Motorsport</strong><span>currently watching</span></div>
-      <div><strong>Dutch highways</strong><span>fun fact: I know way too much about them</span></div>
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid" id="grid-items"><p class="note">Loading projects…</p></div>
+      <p class="legend mono" data-only="race">Tyre = project status. H: released · M: prototype · W: not released.</p>
     </div>
-    <div class="interests">
-      <a class="int" href="motorsport.html"><b>Motorsport</b><em class="tip">See more</em></a>
-      <span>Music</span><span>Gaming</span>
-      <a class="int" href="photography.html"><b>Photography</b><em class="tip">See more</em></a>
+  </section>
+
+  <div class="chk" data-only="race"></div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="facts">
+        <div><strong>Developer</strong><p>Game developer since 2024. I make games on my own and with game artists.</p></div>
+        <div><strong>Student</strong><p>Studying Game Development at Grafisch Lyceum Utrecht.</p></div>
+        <div><strong>Extras</strong><p>I also work at Albert Heijn as a stocker.</p></div>
+        <div><strong>Coding experience</strong><span class="mono">2 years</span></div>
+        <div><strong>Tools</strong><span class="mono">C#, Unity, basic JS</span></div>
+        <div><strong>Languages</strong><span class="mono">Dutch, English</span></div>
+        <div><strong>Motorsport</strong><span class="mono">currently watching</span></div>
+        <div><strong>Dutch highways</strong><span class="mono">fun fact: I know way too much about them</span></div>
+      </div>
+      <div class="interests">
+        <a class="int" href="motorsport.html"><b>Motorsport</b><em class="tip">See more</em></a>
+        <span>Music</span><span>Gaming</span>
+        <a class="int" href="photography.html"><b>Photography</b><em class="tip">See more</em></a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Contact / socials</h2>
-    <a class="m" href="mailto:user@example.com">user@example.com</a>
-    <div class="soc">
-      <a href="https://github.com/14falxnso" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/michael-van-baalen-87a438395/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.youtube.com/@MichaelWitkamp" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/michaelwitkamp/" target="_blank" rel="noopener">Instagram</a>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact / socials</h2>
+      <a class="m" href="mailto:user@example.com">user@example.com</a>
+      <div class="soc mono">
+        <a href="https://github.com/14falxnso" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/michael-van-baalen-87a438395/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@MichaelWitkamp" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/michaelwitkamp/" target="_blank" rel="noopener">Instagram</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<div class="chk"></div>
-<footer>
-  <p style="padding-top:24px">Michael van Baalen © 2026 All rights reserved. Thank you for visiting.</p>
-</footer>
+<main id="view" class="wrap" hidden></main>
 
+<div class="chk" data-only="race"></div>
+<footer>Michael van Baalen © 2026 All rights reserved. Thank you for visiting.</footer>
+
+<div id="modal" class="modal" aria-hidden="true"><button type="button" id="mclose" aria-label="Close">✕</button><div id="mcontent"></div></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const isVid = s => /\.(mp4|webm)$/i.test(s);
+  const hex = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#e10600';
+  const inkFor = c => { let h = c.slice(1); if (h.length < 6) h = h.split('').map(x => x + x).join('');
+    const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+    return (0.299*r + 0.587*g + 0.114*b) > 150 ? '#111' : '#fff'; };
+  const tyre = s => { s = ((s || '') + ' ').toLowerCase();
+    return /not |unreleased|cancel/.test(s) ? ['W','#2f9bff'] : /released|live/.test(s) ? ['H','#f2f2f2'] : ['M','#ffd800']; };
+  const paras = t => esc(t).split(/\n\s*\n/).map(x => '<p>' + x.replace(/\n/g,'<br>') + '</p>').join('');
+  const media = (src, alt) => isVid(src)
+    ? '<video src="' + esc(src) + '" muted playsinline preload="metadata" data-src="' + esc(src) + '" data-type="video"></video>'
+    : '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" data-src="' + esc(src) + '" data-type="image" onerror="this.style.display=\'none\'">';
+  const gallery = (list, alt) => (list && list.length) ? '<div class="gallery">' + list.map(s => media(s, alt)).join('') + '</div>' : '';
+
+  let P = [];
+
+  /* ---------- theme toggle ---------- */
+  const root = document.documentElement;
+  function setTheme(t, save){
+    root.setAttribute('data-theme', t);
+    document.querySelectorAll('.toggle button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+    if (save) { try { localStorage.setItem('theme', t); } catch(e){} }
+  }
+  setTheme(root.getAttribute('data-theme') || 'race', false);
+  document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t, true)));
+
+  /* ---------- grid ---------- */
+  function renderGrid(){
+    $('#grid-items').innerHTML = P.map(p => {
+      const c = hex(p.color), t = tyre(p.status);
+      const meta = [p.genre, p.duration, p.team].filter(Boolean).join(' · ');
+      return '<a class="slot" href="#' + esc(p.id) + '" style="--c:' + c + '">' +
+        '<div class="shot">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<span class="pn"></span></div>' +
+        '<div class="info"><div class="ttl"><h3>' + esc(p.title) + '</h3>' +
+        '<span class="tyre" style="--tc:' + t[1] + '" title="' + esc(p.status) + '">' + t[0] + '</span>' +
+        '<span class="badge">' + esc(p.status) + '</span></div>' +
+        '<div class="meta mono">' + esc(meta) + '</div>' +
+        (p.tagline ? '<p>' + esc(p.tagline) + '</p>' : '') + '</div></a>';
+    }).join('');
+  }
+
+  /* ---------- project view ---------- */
+  function showProject(p, i){
+    const c = hex(p.color), body = document.body;
+    const rows = [['Platform', p.platform], ['Engine/Tech', p.engine], ['Status', p.status], ['Duration', p.duration], ['Team', p.team]].concat(p.extra || []).filter(r => r[1]);
+    const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+    $('#view').innerHTML =
+      '<article class="detail">' +
+      '<a class="back mono" href="#projects">← All projects</a>' +
+      '<h1>' + esc(p.title) + '</h1>' +
+      (p.tagline ? '<p class="tag">' + esc(p.tagline) + '</p>' : '') +
+      (p.cover ? '<img class="cover" src="' + esc(p.cover) + '" alt="' + esc(p.title) + '" onerror="this.style.display=\'none\'">' : '') +
+      '<div class="meta-block">' + rows.map(r => '<strong>' + esc(r[0]) + ':</strong> ' + esc(r[1])).join('<br>') + '</div>' +
+      ((p.links && p.links.length) ? '<div class="btns">' + p.links.map(l => '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('') + '</div>' : '') +
+      (p.goal ? '<h3>Project goal</h3>' + paras(p.goal) : '') +
+      ((p.gallery && p.gallery.length) ? '<h3>Gallery</h3>' + gallery(p.gallery, p.title) : '') +
+      (p.description ? '<h3>Description</h3>' + paras(p.description) : '') +
+      (p.sections || []).map(s => '<h3>' + esc(s.title) + '</h3>' + (s.text ? paras(s.text) : '') + gallery(s.images, s.title)).join('') +
+      '<div class="pager mono"><a href="#' + esc(prev.id) + '">← ' + esc(prev.title) + '</a><a href="#' + esc(next.id) + '">' + esc(next.title) + ' →</a></div>' +
+      '</article>';
+    body.dataset.view = 'project';
+    if (p.look) body.dataset.look = p.look; else body.removeAttribute('data-look');
+    body.style.setProperty('--pc', c); body.style.setProperty('--pc-ink', inkFor(c));
+    $('#home').hidden = true; $('#view').hidden = false;
+    document.title = p.title + ' — Michael van Baalen';
+    window.scrollTo(0, 0);
+  }
+
+  function showHome(id){
+    const body = document.body;
+    body.dataset.view = 'home'; body.removeAttribute('data-look');
+    body.style.removeProperty('--pc'); body.style.removeProperty('--pc-ink');
+    $('#view').hidden = true; $('#home').hidden = false;
+    document.title = 'Michael van Baalen — Game Developer';
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
+  function route(){
+    const id = decodeURIComponent(location.hash.slice(1));
+    const i = P.findIndex(x => x.id === id);
+    if (i > -1) showProject(P[i], i); else showHome(id);
+  }
+
+  fetch('repos.json').then(r => r.json()).then(d => {
+    P = d.filter(p => !p.hidden && p.id && p.title);
+    renderGrid(); route();
+  }).catch(() => {
+    $('#grid-items').innerHTML = '<p class="note">Could not load repos.json. Open the site via GitHub Pages or a local server.</p>';
+  });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- lightbox ---------- */
+  const modal = $('#modal'), mc = $('#mcontent');
+  const closeM = () => { modal.classList.remove('open'); mc.innerHTML = ''; };
+  document.addEventListener('click', e => {
+    const m = e.target.closest('.gallery [data-src]');
+    if (m) {
+      mc.innerHTML = m.dataset.type === 'video'
+        ? '<video controls autoplay src="' + esc(m.dataset.src) + '"></video>'
+        : '<img src="' + esc(m.dataset.src) + '" alt="">';
+      modal.classList.add('open');
+    } else if (e.target === modal) closeM();
+  });
+  $('#mclose').addEventListener('click', closeM);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+})();
+</script>
 </body>
 </html>
