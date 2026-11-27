@@ -24,7 +24,11 @@
       "img/minimages/minimagesHouse.png"
     ],
     "sections": [
-      { "title": "Walls System", "text": "", "images": ["videogif/wallsMM.gif"] }
+      {
+        "title": "Walls System",
+        "text": "[Replace this text] Explain how the walls system works. For example: what the walls do in the arena, how they are placed or destroyed, and which part of the system you built yourself.",
+        "images": ["videogif/wallsMM.gif"]
+      }
     ]
   },
   {
@@ -52,7 +56,11 @@
       "videogif/asteroids.gif"
     ],
     "sections": [
-      { "title": "Spawn Enemy System", "text": "", "images": ["videogif/asteroids_system.gif"] }
+      {
+        "title": "Spawn Enemy System",
+        "text": "[Replace this text] Explain how the enemy spawn system works. For example: how waves are built, where enemies spawn, how the difficulty increases and when the final boss appears.",
+        "images": ["videogif/asteroids_system.gif"]
+      }
     ]
   },
   {
@@ -141,7 +149,13 @@
       "img/F2Game/F2GStart.png",
       "videogif/f2g.gif"
     ],
-    "sections": []
+    "sections": [
+      {
+        "title": "Data System",
+        "text": "[Replace this text] Explain how the data system works. For example: how car, track and lap time data is stored, how the settings screen passes its choices to the race, and how the AI uses this data. Put your GIF at videogif/f2g_data.gif and it will show up here automatically.",
+        "images": ["img/F2Game/F2GData.png"]
+      }
+    ]
   },
   {
     "hidden": true,
